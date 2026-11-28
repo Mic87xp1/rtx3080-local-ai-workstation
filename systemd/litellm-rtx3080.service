@@ -1,0 +1,15 @@
+[Unit]
+Description=LiteLLM AI Proxy Gateway (RTX 3080 Workstation)
+After=network-online.target ollama.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/michele/litellm-rtx3080
+EnvironmentFile=/home/michele/litellm-rtx3080/.env
+ExecStart=/home/michele/litellm-rtx3080/venv/bin/python3 /home/michele/litellm-rtx3080/venv/bin/litellm --config /home/michele/litellm-rtx3080/config.yaml --host 0.0.0.0 --port 4000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
