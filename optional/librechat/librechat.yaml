@@ -1,0 +1,52 @@
+version: 1.2.1
+cache: true
+
+mcpSettings:
+  allowedDomains:
+    - "http://video-mcp:8090"
+    - "http://video-mcp:8091"
+    - "video-mcp"
+
+fileConfig:
+  endpoints:
+    default:
+      fileLimit: 5
+      fileSizeLimit: 1000
+      totalSizeLimit: 2000
+      supportedMimeTypes:
+        - "video/mp4"
+        - "video/quicktime"
+        - "video/x-matroska"
+        - "video/webm"
+        - "image/.*"
+        - "application/pdf"
+        - "text/.*"
+  serverFileSizeLimit: 1000
+
+mcpServers:
+  video-extractor:
+    type: sse
+    url: "http://video-mcp:8090/sse"
+    timeout: 120000
+  video-extractor-simple:
+    type: sse
+    url: "http://video-mcp:8091/sse"
+    timeout: 120000
+
+endpoints:
+  custom:
+    - name: "LiteLLM RTX 3080"
+      apiKey: "${LITELLM_MASTER_KEY}"
+      baseURL: "http://host.docker.internal:4000/v1"
+      models:
+        default:
+          - "chat-gemma4"
+          - "gemini-hybrid"
+          - "coding-architect-opus"
+          - "coding-fast"
+          - "gemini-fallback"
+        fetch: false
+      titleConvo: true
+      titleModel: "coding-fast"
+      modelDisplayLabel: "RTX 3080"
+      iconURL: "/images/rtx3080.svg"
